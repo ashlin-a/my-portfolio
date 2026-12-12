@@ -16,19 +16,23 @@ const linkClass =
 
 <Layout>
   {/* Hero — full-bleed statement, lede offset into the right half. */}
-  <section
-    class="mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-6xl flex-col justify-between px-6 pt-24 pb-10 md:px-10 md:pt-32 lg:px-16"
-  >
+  <section class="mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-6xl flex-col justify-between px-6 pt-24 pb-10 md:px-10 md:pt-32 lg:px-16">
     <div class="flex flex-1 flex-col justify-center">
-      <p class="enter meta text-muted" style="--i:0">{hero.label}</p>
+      <p class="enter meta text-muted" style="--i:0">
+        {hero.label}
+      </p>
 
       <h1 class="enter text-ink text-display mt-6 font-serif" style="--i:1">
-        {hero.headline.map((line) => <span class="block">{line}</span>)}
+        {hero.headline.map((line) => (
+          <span class="block">{line}</span>
+        ))}
       </h1>
 
       <div class="mt-12 grid md:grid-cols-12 md:gap-x-10">
         <div class="md:col-span-6 md:col-start-7">
-          <p class="enter text-ink-soft text-lede" style="--i:2">{hero.description}</p>
+          <p class="enter text-ink-soft text-lede" style="--i:2">
+            {hero.description}
+          </p>
 
           <div
             class="enter mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8"
@@ -68,18 +72,16 @@ const linkClass =
       <h2 class="text-ink text-title mt-5 font-serif">{stack.heading}</h2>
 
       <div class="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          stack.groups.map((group) => (
-            <div class="reveal border-line border-t pt-5">
-              <h3 class="meta text-muted">{group.title}</h3>
-              <ul class="text-ink mt-4 space-y-1.5 font-serif text-xl">
-                {group.items.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
+        {stack.groups.map((group) => (
+          <div class="reveal border-line border-t pt-5">
+            <h3 class="meta text-muted">{group.title}</h3>
+            <ul class="text-ink mt-4 space-y-1.5 font-serif text-xl">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -91,54 +93,52 @@ const linkClass =
       <h2 class="text-ink text-title mt-5 font-serif">{projects.heading}</h2>
 
       <ol class="mt-16 space-y-14 md:mt-20 md:space-y-20">
-        {
-          projects.items.map((project, i) => {
-            const links = project.links ?? (project.link ? [project.link] : []);
-            return (
-              <li class="reveal border-line group border-t pt-8 md:pt-10">
-                <article class="grid gap-y-6 md:grid-cols-12 md:gap-x-10">
-                  <div class="md:col-span-7 md:col-start-1 md:row-start-1">
-                    <span class="meta text-muted block">{String(i + 1).padStart(2, '0')}</span>
-                    <h3 class="text-ink group-hover:text-accent text-title mt-3 font-serif transition-colors">
-                      {project.title}
-                    </h3>
-                    <p class="text-ink-soft text-body mt-5 max-w-[56ch]">{project.description}</p>
-                  </div>
+        {projects.items.map((project, i) => {
+          const links = project.links ?? (project.link ? [project.link] : []);
+          return (
+            <li class="reveal border-line group border-t pt-8 md:pt-10">
+              <article class="grid gap-y-6 md:grid-cols-12 md:gap-x-10">
+                <div class="md:col-span-7 md:col-start-1 md:row-start-1">
+                  <span class="meta text-muted block">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 class="text-ink group-hover:text-accent text-title mt-3 font-serif transition-colors">
+                    {project.title}
+                  </h3>
+                  <p class="text-ink-soft text-body mt-5 max-w-[56ch]">{project.description}</p>
+                </div>
 
-                  <div class="md:col-span-3 md:col-start-10 md:row-start-1">
-                    {/* Spec list, one per line. Middot separators can't be used
+                <div class="md:col-span-3 md:col-start-10 md:row-start-1">
+                  {/* Spec list, one per line. Middot separators can't be used
                         here: under flex-wrap every wrapped line starts with an
                         orphaned separator, and multi-word tags ("Better Auth",
                         "AWS S3") run together without one. */}
-                    <ul class="meta text-muted space-y-1.5" aria-label="Technologies used">
-                      {project.tags.map((tag) => (
-                        <li>{tag}</li>
-                      ))}
-                    </ul>
+                  <ul class="meta text-muted space-y-1.5" aria-label="Technologies used">
+                    {project.tags.map((tag) => (
+                      <li>{tag}</li>
+                    ))}
+                  </ul>
 
-                    {links.length > 0 && (
-                      <div
-                        class="border-line mt-7 flex flex-wrap gap-x-6 gap-y-3 border-t pt-6"
-                        aria-label="Project links"
-                      >
-                        {links.map((link) => (
-                          <a
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class={linkClass}
-                          >
-                            {link.text}
-                          </a>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </article>
-              </li>
-            );
-          })
-        }
+                  {links.length > 0 && (
+                    <div
+                      class="border-line mt-7 flex flex-wrap gap-x-6 gap-y-3 border-t pt-6"
+                      aria-label="Project links"
+                    >
+                      {links.map((link) => (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class={linkClass}
+                        >
+                          {link.text}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
+            </li>
+          );
+        })}
       </ol>
     </div>
   </section>
@@ -150,19 +150,19 @@ const linkClass =
       <h2 class="text-ink text-title mt-5 font-serif">{writing.heading}</h2>
 
       <ul class="mt-14 md:mt-16">
-        {
-          recentPosts.map((post) => (
-            <PostRow
-              href={`/blog/${post.id}`}
-              title={post.data.title}
-              description={post.data.description}
-              pubDate={post.data.pubDate}
-            />
-          ))
-        }
+        {recentPosts.map((post) => (
+          <PostRow
+            href={`/blog/${post.id}`}
+            title={post.data.title}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+          />
+        ))}
       </ul>
 
-      <a href="/blog" class={`mt-12 inline-block ${linkClass}`}>All writing</a>
+      <a href="/blog" class={`mt-12 inline-block ${linkClass}`}>
+        All writing
+      </a>
     </div>
   </section>
 
@@ -171,9 +171,7 @@ const linkClass =
     <div class="mx-auto max-w-6xl px-6 py-32 md:px-10 md:py-48 lg:px-16">
       <p class="meta text-muted">{contact.label}</p>
 
-      <h2 class="reveal text-ink text-headline mt-8 max-w-[16ch] font-serif">
-        {contact.heading}
-      </h2>
+      <h2 class="reveal text-ink text-headline mt-8 max-w-[16ch] font-serif">{contact.heading}</h2>
 
       <div class="reveal mt-16 grid gap-y-12 md:mt-20 md:grid-cols-12 md:gap-x-10">
         <p class="text-ink-soft text-body md:col-span-4">{contact.description}</p>
@@ -194,20 +192,26 @@ const linkClass =
               href={siteConfig.site.social.github}
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-ink transition-colors">GitHub</a
+              class="hover:text-ink transition-colors"
             >
+              GitHub
+            </a>
             <a
               href={siteConfig.site.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-ink transition-colors">LinkedIn</a
+              class="hover:text-ink transition-colors"
             >
+              LinkedIn
+            </a>
             <a
               href={siteConfig.site.social.twitter}
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-ink transition-colors">Twitter</a
+              class="hover:text-ink transition-colors"
             >
+              Twitter
+            </a>
           </nav>
         </div>
       </div>

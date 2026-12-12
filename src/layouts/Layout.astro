@@ -76,18 +76,16 @@ const { title, description, image, ogType, article } = Astro.props;
         <div class="flex items-center gap-6 md:gap-10">
           <!-- Desktop Menu -->
           <ul class="text-muted hidden items-center gap-8 text-sm md:flex">
-            {
-              siteConfig.navigation.main.map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    class="hover:text-ink decoration-line-strong hover:decoration-accent underline decoration-1 underline-offset-[6px] transition-colors"
-                  >
-                    {item.name}
-                  </a>
-                </li>
-              ))
-            }
+            {siteConfig.navigation.main.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="hover:text-ink decoration-line-strong hover:decoration-accent underline decoration-1 underline-offset-[6px] transition-colors"
+                >
+                  {item.name}
+                </a>
+              </li>
+            ))}
           </ul>
 
           <ThemeToggle />
@@ -111,18 +109,14 @@ const { title, description, image, ogType, article } = Astro.props;
     <!-- Mobile Menu Overlay. Sizing/animation live in global.css, since a
          popover renders in the top layer and needs UA styles overridden. -->
     <div id="mobile-menu" popover aria-label="Site menu">
-      <ul
-        class="text-ink flex h-full flex-col items-center justify-center gap-8 font-serif text-4xl"
-      >
-        {
-          siteConfig.navigation.main.map((item, i) => (
-            <li class="menu-link" style={`--i:${i}`}>
-              <a href={item.href} class="hover:text-accent block transition-colors">
-                {item.name}
-              </a>
-            </li>
-          ))
-        }
+      <ul class="text-ink flex h-full flex-col items-center justify-center gap-8 font-serif text-4xl">
+        {siteConfig.navigation.main.map((item, i) => (
+          <li class="menu-link" style={`--i:${i}`}>
+            <a href={item.href} class="hover:text-accent block transition-colors">
+              {item.name}
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
 
@@ -134,7 +128,9 @@ const { title, description, image, ogType, article } = Astro.props;
       role="contentinfo"
       class="border-line meta text-muted mx-auto flex max-w-6xl flex-col gap-2 border-t px-6 py-10 sm:flex-row sm:items-center sm:justify-between md:px-10 lg:px-16"
     >
-      <div>© {new Date().getFullYear()} {siteConfig.site.name}</div>
+      <div>
+        © {new Date().getFullYear()} {siteConfig.site.name}
+      </div>
       <div>Set in Instrument Serif &amp; Inter</div>
     </footer>
 

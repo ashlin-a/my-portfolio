@@ -16,7 +16,6 @@ const pages: Record<string, { title: string; description: string }> = {
 };
 
 export const { getStaticPaths, GET } = await OGImageRoute({
-  param: 'slug',
   pages,
   getImageOptions: (_id, page: (typeof pages)[string]) => ({
     title: page.title,
