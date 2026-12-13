@@ -6,7 +6,7 @@ A high-performance, editorial portfolio website for a full-stack engineer — la
 
 This project leverages the following technologies:
 
-- **Core Framework:** [Astro](https://astro.build/) (v6) - For zero-JS-by-default performance and content collections.
+- **Core Framework:** [Astro](https://astro.build/) (v7) - For zero-JS-by-default performance and content collections.
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/) (v4) - Utility-first styling on a semantic token palette that drives both light and dark themes.
 - **Runtime & Package Manager:** [Bun](https://bun.sh/) - Fast all-in-one JavaScript runtime.
 - **Animations:** Native CSS only - scroll-driven `animation-timeline: view()` reveals and keyframe staggers, no animation library.

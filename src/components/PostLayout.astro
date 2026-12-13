@@ -15,7 +15,9 @@ const format = (date: Date) =>
 <article>
   <header class="border-line border-b">
     <div class="mx-auto max-w-3xl px-6 pt-28 pb-14 md:px-10 md:pt-40">
-      <a href="/blog" class="meta text-muted hover:text-ink transition-colors"> ← Writing </a>
+      <a href="/blog" class="meta text-muted hover:text-ink transition-colors">
+        ← Writing
+      </a>
 
       <h1 class="text-ink text-headline mt-8 font-serif">{title}</h1>
 
@@ -23,14 +25,12 @@ const format = (date: Date) =>
 
       <p class="meta text-muted mt-10">
         <time datetime={pubDate.toISOString()}>{format(pubDate)}</time>
-        {
-          updatedDate && (
-            <>
-              {' · Updated '}
-              <time datetime={updatedDate.toISOString()}>{format(updatedDate)}</time>
-            </>
-          )
-        }
+        {updatedDate && (
+          <>
+            {' · Updated '}
+            <time datetime={updatedDate.toISOString()}>{format(updatedDate)}</time>
+          </>
+        )}
       </p>
     </div>
   </header>
