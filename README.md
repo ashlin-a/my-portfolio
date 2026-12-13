@@ -85,6 +85,10 @@ docker compose -f docker-compose.prod.yml up --build
 
 Access at `http://localhost:8080`.
 
+### Health Check
+
+`/health.json` returns `{"status":"ok","builtAt":"<ISO time>"}` with `Content-Type: application/json`, for uptime monitors such as Uptime Kuma. Point an **HTTP(s)** monitor at `https://ashlin.dev/health.json`, or use **HTTP(s) - Json Query** with the expression `status` and expected value `ok`. `builtAt` is the build time, so it also shows which deploy is live.
+
 ## Project Structure
 
 ```text
@@ -99,7 +103,7 @@ Access at `http://localhost:8080`.
 │   ├── config/            # Centralized site config (Site Info, Nav)
 │   ├── content/           # Blog posts (Markdown)
 │   ├── layouts/           # Page layouts (Layout.astro)
-│   ├── pages/             # Route definitions (index.astro, 404.astro, blog/, og/)
+│   ├── pages/             # Route definitions (index.astro, 404.astro, blog/, og/, health.json.ts)
 │   └── styles/            # Global CSS & Tailwind config
 └── tsconfig.json          # TypeScript configuration
 ```
